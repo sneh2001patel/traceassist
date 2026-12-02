@@ -17,6 +17,34 @@ for 2, 10 and 30 minutes:
 - the traces;
 - `ask.py`, a small terminal client.
 
+## New in v0.2.0: TraceAssist in VS Code
+
+The [v0.2.0 release](https://github.com/sneh2001patel/traceassist/releases/tag/v0.2.0) adds a
+chat panel to VS Code (or VSCodium), beside the Trace Viewer for VS Code. Ask a question about
+the open trace; TraceAssist answers and opens the views that show the evidence. You also choose
+the AI model when it starts: OpenAI with your own key, or your own OpenAI-compatible server, such
+as llama.cpp, so that nothing leaves your machine.
+
+| File | Size | What it is |
+|---|---|---|
+| `traceassist-20261126.tar.gz` | 192 MB | Everything for Linux x86-64: the TraceAssist and Trace Viewer extensions, the Trace Server, the jar, the TMLL service, and setup and start scripts. |
+| `traceassist-0.1.0.vsix` | 0.6 MB | The TraceAssist VS Code extension alone, for a Trace Server you already run. |
+| `traceassist-server.jar` | 0.3 MB | The jar, now with the choice of model. |
+| `SHA256SUMS` | | Checksums of the files above. |
+
+```bash
+curl -fLO https://github.com/sneh2001patel/traceassist/releases/download/v0.2.0/traceassist-20261126.tar.gz
+tar xzf traceassist-20261126.tar.gz && cd traceassist-20261126
+./setup.sh    # once: unpacks the server, installs TMLL's Python packages and both extensions
+./start.sh    # asks which model to use, then starts TMLL and the Trace Server
+```
+
+Then, in VS Code, set `trace-compass.traceserver.url` to `http://localhost:8081`, open a trace's
+session folder in the Trace Explorer, and ask in the TraceAssist panel. The bundle's `README.md`
+has the details, including the optional local model.
+
+The rest of this page is the v0.1.0 way: the server and `ask.py`, from a terminal.
+
 ## What you need
 
 | | |
@@ -229,7 +257,9 @@ then run the jar with `--server` pointing at it.
 TraceAssist was tested only with version 0.18.0 on Linux. The jar refuses a Trace Server whose
 critical-path library isn't version 5.1.x; `--force` installs anyway, at your own risk.
 
-## Not included
+## Not included in v0.1.0
+
+Both are in the v0.2.0 bundle.
 
 - **The TMLL service** (an optional Python service at `127.0.0.1:8000`). It adds some system
   call evidence and reference documentation to the answers. Without it, TraceAssist answers
